@@ -140,8 +140,3 @@ class JobOut(BaseModel):
 class UploadResponse(BaseModel):
     job_id: int
     status: str
-
-
-class ErrorResponse(BaseModel):
-    error: str
-    detail: str | None = None
