@@ -143,10 +143,6 @@ def load_chunks(session: Session) -> list[Chunk]:
     return list(session.scalars(select(Chunk).order_by(Chunk.id)))
 
 
-def count_chunks(session: Session) -> int:
-    return session.scalar(select(func.count()).select_from(Chunk)) or 0
-
-
 def stats(session: Session) -> dict[str, int]:
     def _count(model) -> int:
         return session.scalar(select(func.count()).select_from(model)) or 0

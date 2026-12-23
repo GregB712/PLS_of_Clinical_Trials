@@ -55,8 +55,3 @@ class Config:
                 "PLS_GENERATIVE_MODEL", "mistralai/Mistral-7B-Instruct-v0.1"
             ),
         )
-
-    def ensure_dirs(self) -> None:
-        """Create the writable interim/processed dirs (never the read-only raw dir)."""
-        self.interim_dir.mkdir(parents=True, exist_ok=True)
-        self.processed_dir.mkdir(parents=True, exist_ok=True)
